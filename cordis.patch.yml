@@ -1,0 +1,13 @@
+# dsh-plugin-manager — the bundle patch layer.
+#
+# A single dual-face row: `name: 'dsh-plugin-manager'` loads this package's
+# HOST half (lib/index.js, the `pluginManager` Typert remote service), and
+# because package.json also declares `dsh.client`, the client-modules node
+# half scans this row and serves lib/client.js into window.__DSH_BOOT__.
+#
+# Applied after dsh-base + dsh-web-app; the profile's cordis.patch.yml and
+# any --patch overlays still come later and may override this row by id.
+
+- insert:
+    - id: plugin-manager
+      name: 'dsh-plugin-manager'
